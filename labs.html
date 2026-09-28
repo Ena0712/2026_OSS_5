@@ -1,11 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+
 <body>
-    
+
+    <h3>Click 이벤트</h3>
+    <button id="clickbtn1">눌러보세요(alert)</button>
+    <button id="clickbtn2">눌러보세요(innerText)</button>
+    <button id="clickbtn3">눌러보세요(innerHTML)</button>
+    <div>여기에 데이터가 바뀝니다!</div>
+
+    <!--덧셈계산기-->
+    <div id="claculator">
+        <h1>덧셈계산기</h1>
+        <input type="text" id="num1" size="5">
+        <input type="text" id="num2" size="5">
+        <button id="btn">+</button>
+        <input type="text" id="result" size="5" readonly>
+    </div>
+    <hr />
+
+
+    <!--innerHTML / innerText / innerContent-->
+    <div id="div1" onclick="changeText()">Hello!</div>
 </body>
+
 </html>
+
+<script>
+    const btn1=document.querySelector("#clickbtn1");
+    const btn2=document.querySelector("#clickbtn2");
+    const btn3=document.querySelector("#clickbtn3");
+
+    btn1.addEventListener("click",function(){
+        alert("눌렀습니다!");
+    });
+
+    btn2.addEventListener("click",function(){
+        document.getElementById("clickbtn2").innerText="눌렀습니다!"
+    });
+
+    btn3.addEventListener("click",function(){
+        document.getElementById("clickbtn3").innerHTML = "<h2>눌렀습니다!</h2>";
+    });
+
+
+    <!--const btn=document.getElementById("#btn");-->
+    <!--const btn=document.getElementsByTagName("button");-->
+    <!--const btn=document.getElementsByClassName("button");-->
+    const btn=document.querySelector("#btn");
+    const num1=document.querySelector("#num1");
+    const num2=document.querySelector("#num2");
+    const result=document.querySelector("#result");
+    btn.addEventListener("click",function()
+    {
+        result=num1+num2;
+    });
+
+    function changeText() {
+        document.getElementById("div1").innerHTML = "<h1>HelloWorld!</h1>";
+    }
+</script>
