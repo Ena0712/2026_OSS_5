@@ -6,8 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<style>
+    #container {
+        width: 200px;
+        height: 50px;
+        background-color: antiquewhite;
+    }
+</style>
 
 <body>
+
+    <h3>동적요소추가</h3>
+    <button id="addbtn">동적요소추가</button>
+    <div id="container"></div>
+
 
     <h3>Click 이벤트</h3>
     <button id="clickbtn1">눌러보세요(alert)</button>
@@ -33,56 +45,66 @@
 </html>
 
 <script>
-    const btn1=document.querySelector("#clickbtn1");
-    const btn2=document.querySelector("#clickbtn2");
-    const btn3=document.querySelector("#clickbtn3");
+    const container = document.querySelector("#container");
+    const addbtn = document.querySelector("#addbtn");
 
-    btn1.addEventListener("click",function(){
+    addbtn.addEventListener("click", function () {
+        const p = document.createElement("p");
+        p.textContent = "새 문단입니다.";
+        container.appendChild(p);
+    });
+
+
+    /*const btn1 = document.querySelector("#clickbtn1");
+    const btn2 = document.querySelector("#clickbtn2");
+    const btn3 = document.querySelector("#clickbtn3");
+
+    btn1.addEventListener("click", function () {
         alert("눌렀습니다!");
     });
-    btn1.addEventListener("mouseover",function(){
-        btn1.style.backgroundColor="red";
+    btn1.addEventListener("mouseover", function () {
+        btn1.style.backgroundColor = "red";
     });
-    btn1.addEventListener("mouseout",function(){
-        btn1.style.backgroundColor="white";
-    });
-
-    btn2.addEventListener("click",function(){
-        document.getElementById("clickbtn2").innerText="눌렀습니다!"
+    btn1.addEventListener("mouseout", function () {
+        btn1.style.backgroundColor = "white";
     });
 
-    btn2.addEventListener("mouseover",function(){
-        btn2.style.backgroundColor="yellow";
-    });
-    btn2.addEventListener("mouseout",function(){
-        btn2.style.backgroundColor="white";
+    btn2.addEventListener("click", function () {
+        document.getElementById("clickbtn2").innerText = "눌렀습니다!"
     });
 
-    btn3.addEventListener("click",function(){
+    btn2.addEventListener("mouseover", function () {
+        btn2.style.backgroundColor = "yellow";
+    });
+    btn2.addEventListener("mouseout", function () {
+        btn2.style.backgroundColor = "white";
+    });
+
+    btn3.addEventListener("click", function () {
         document.getElementById("clickbtn3").innerHTML = "<h2>눌렀습니다!</h2>";
     });
 
-    btn3.addEventListener("mouseover",function(){
-        btn3.style.backgroundColor="blue";
+    btn3.addEventListener("mouseover", function () {
+        btn3.style.backgroundColor = "blue";
     });
-    btn3.addEventListener("mouseout",function(){
-        btn3.style.backgroundColor="white";
+    btn3.addEventListener("mouseout", function () {
+        btn3.style.backgroundColor = "white";
     });
 
 
-    <!--const btn=document.getElementById("#btn");-->
-    <!--const btn=document.getElementsByTagName("button");-->
-    <!--const btn=document.getElementsByClassName("button");-->
-    const btn=document.querySelector("#btn");
-    const num1=document.querySelector("#num1");
-    const num2=document.querySelector("#num2");
-    const result=document.querySelector("#result");
-    btn.addEventListener("click",function()
-    {
-        result =Number(num1)+Number(num2);
+const btn=document.getElementById("#btn");
+const btn=document.getElementsByTagName("button");
+ const btn=document.getElementsByClassName("button");
+    const btn = document.querySelector("#btn");
+    const num1 = document.querySelector("#num1");
+    const num2 = document.querySelector("#num2");
+    const result = document.querySelector("#result");
+    btn.addEventListener("click", function () {
+        result = Number(num1) + Number(num2);
     });
 
     function changeText() {
         document.getElementById("div1").innerHTML = "<h1>HelloWorld!</h1>";
     }
+    */
 </script>
