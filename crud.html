@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library System</title>
 </head>
+
 <body>
     <input type="text" id="title" placeholder="제목"><br>
     <input type="text" id="author" placeholder="저자"><br>
@@ -12,11 +14,90 @@
     <input type="text" id="price" placeholder="가격"><br>
     <button id="btn1">Add</button>
 
-    <br><hr /><br>
-
+    <br>
+    <hr /><br>
 
     <ul id="list">
-        <li>ID 제목 저자 카테고리 가격 <button>수정</button><button>삭제</button></li>
+
     </ul>
 </body>
+
+<script>
+
+    const btn1 = document.querySelector("#btn1");
+    const title = document.querySelector("#title");
+    const author = document.querySelector("#author");
+    const cate = document.querySelector("#cate");
+    const price = document.querySelector("#price");
+    const list = document.querySelector("#list");
+
+    btn1.addEventListener("click", function () {
+        const data = fruit.value.split(",");
+        for (i = 0; i < data.length; i++) {
+            const one = document.createElement("li");
+            one.textContent = data[i] + " ";
+
+            const rbtn = document.createElement("button");
+            rbtn.textContent = "X";
+            rbtn.addEventListener("click", delItem);
+            one.appendChild(rbtn);
+
+            list.appendChild(one);
+        }
+    });
+
+    let books = [
+
+        { id: 1, title: "HTML", author: "Kim", category: "Web", price: 10000 },
+
+        { id: 2, title: "CSS", author: "Lee", category: "Web", price: 12000 },
+
+        { id: 3, title: "JavaScript", author: "Park", category: "Web", price: 15000 }
+
+    ];
+    let nextId = 4;
+
+    function makeList(className, text) {
+        const span = document.createElement("span");
+        span.className = className;
+        span.textContent = text + " ";
+        return span;
+    }
+
+    function render() {
+        list.innerHTML = "";
+
+        books.forEach(function (book) {
+            const li = document.createElement("li");
+            li.dataset.id = book.id;
+
+            li.appendChild(makeList("id", book.id));
+            li.appendChild(makeList("title", book.title));
+            li.appendChild(makeList("author", book.author));
+            li.appendChild(makeList("caate", book.cate));
+            li.appendChild(makeList("price", book.price));
+
+            const editBtn = document.createElement("button");
+            editBtn.className = "edit";
+            editBtn.textContent = "수정";
+            editBtn.addEventListener("click", function () {
+                editItem(book.id);
+            });
+
+
+            const delBtn = document.createElement("button");
+            delBtn.className = "del";
+            delBtn.textContent = "삭제";
+            delBtn.addEventListener("click", function () {
+                delItem(book.id);
+            });
+
+            li.appendChild(editBtn);
+            li.appendChild(delBtn);
+            list.appendChild(li);
+
+        });
+    }
+</script>
+
 </html>
