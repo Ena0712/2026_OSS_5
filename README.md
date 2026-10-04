@@ -13,35 +13,46 @@ CRUD Service
 구현한 서비스 주제 : 도서관리
 사용하는 데이터 Field : id / title / author / category / price
 Create / Read / Update / Delete 구현 방법
-makeList를 통해 리스트의 각 데이터필드의 클래스를 자식으로 묶어 render를 통해 목록을 구현, 
+makeList를 통해 리스트의 각 데이터필드의 클래스를 자식으로 묶어 render를 통해 목록을 구현, edit과 del 버튼을 통해 각 함수를 이벤트 시켜서 수정과 삭제를 구현함
 
-Form Elements: 사용한 Form들과 연결한 JS
+JavaScript
 
-1. input type="text" (성명 입력)
-2. input type="radio" (성별 성택)
-3. input type="checkbox" (취미 선택)
-4. input type="date" (생년월일 선택)
-5. select (신분 선택)
-6. textarea (자기소개 입력)
-7. fieldset (성명입력)
-8. legend (personalia)
-9. input type="color" (취향인 색 선택)
-10. datalist (주로 사용하는 브라우저 입력)
+querySelector()
+createElement()
+appendChild()
+textContent
+className
+dataset
+.value
+addEventListener()
+push(): 추가에서 사용
+forEach(): 화면 출력할때 사용
+find(): 수정할 객체 찾을때 사용함
+findIndex(): 삭제할 위치 찾을때 사용
+splice(): 삭제할때 씀
 
-HTML vs CSS: form1.html과 form1_css.html의 차이
-form1.html은 간단한 레이아웃을 clone함.
-form1_css.html은 form1.html을 바탕으로 색과 레이아웃의 후보정과 조정, 패딩 배정, 컨테이너너 위채 배정 밒 고정 및 디자인을 추가함.
+AI
 
-Problem & Solution: 문제와 해결 과정
-form1_css파일 제작 중 id가 card인 컨테이너의 크기와 위치를 고정시키는 과정에서 고전하여 구글링을 통해 w-75, mx-auto 클래스를 확인후 적용하여 해결함.
+Tool - 클로드
 
-Reflection: 새롭게 알게 된 점 또는 궁금한 점
-디자인을 만드는 것이 재미있었지만 만들면 만들수록 예쁜 디자인을 구성하고 만드는 것이 어렵다. 다양한 페이지 디자인을 찾아보고 접해보고 싶다.
+Purpose - Array에서 특정 데이터를 찾는 방법 확인
+
+Used - list안에 여러 요소들을 널고 싶은데 사용할 수 있는 방법, Array를 데이터 저장소로 사용해야한다는 조건을 이해할수 있는 예시, 수정함수와 딜리트 함수를 구형하기 위해 사용될 배열 메소드 리스트
+
+What I Learned - push,forEach,find,findIndex,splice 등의 메소드레 대해 알게 되었으며, table을 이용할수있는 방법을 알게 됨.
+
+Problem & Solution
+
+과제에서 요구하는 바에 대한 이해가 조금 어려웠음. -> AI에게 예시를 부탁함.
+기능 구현을 할때 필요한 메소드를 모름 -> AI 에게 리스트로 만들어달라 부탁함.
+화면에서 목록이 안나옴 -> 코드를 확인해서 살펴 appenChild 안한걸 확인후 고침.
+
+Reflection
+
+JS를 이용할 때 고려해야하는 부분이 꽤 광범위해 항상 하나 둘씩 놓침. 특히 JS를 다룰 때엔 코드를 써도 하나한 확인해야할것같다 느낌.
 
 -----------------------------
 
 <a href="https://2026oss5.vercel.app"> INDEX.HTML</a>
 
 <a href="https://2026oss5.vercel.app/crud.html"> Library System</a>
-
-<a href="README.md">README</a>
