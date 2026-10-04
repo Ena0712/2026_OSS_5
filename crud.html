@@ -7,15 +7,48 @@
     <title>Library System</title>
 </head>
 
-<body>
-    <input type="text" id="title" placeholder="제목" min="1"><br>
-    <input type="text" id="author" placeholder="저자"><br>
-    <input type="text" id="cate" placeholder="카테고리"><br>
-    <input type="text" id="price" placeholder="가격"><br>
-    <button id="btn1">Add</button>
+<style>
+    li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+    }
 
-    <br>
+    li .id {
+        width: 40px;
+    }
+
+    li .title {
+        width: 150px;
+    }
+
+    li .author {
+        width: 100px;
+    }
+
+    li .cate {
+        width: 50px;
+    }
+
+    li .price {
+        width: 100px;
+        text-align: right;
+    }
+</style>
+
+<body>
+    <h1>Library System</h1>
+
+    <h3>입력</h3>
+    <input type="text" id="title" placeholder="제목" min="1"><br><br>
+    <input type="text" id="author" placeholder="저자"><br><br>
+    <input type="text" id="cate" placeholder="카테고리"><br><br>
+    <input type="text" id="price" placeholder="가격"><br><br>
+    <button id="btn1">Add</button><br>
     <hr /><br>
+
+    <h3>목록</h3>
 
     <ul id="list"></ul>
 
